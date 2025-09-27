@@ -1,2 +1,11 @@
-# hackHarvard
-EssayCursor is an IDE-style essay assistant that organizes work into Rules (prompts, style guides), Sources (readings, citations), and Documents (drafts, notes). With AI context control, you can highlight text, insert quotes, and refine writing in a clean, Cursor-like interface built for students.
+
+  # Cursor-Style Essay App with Context Picker
+
+  This is a code bundle for Cursor-Style Essay App with Context Picker. The original project is available at https://www.figma.com/design/oaD0n6dCzSLOUsufB8DScy/Cursor-Style-Essay-App-with-Context-Picker.
+
+  ## Running the code
+
+  Run `npm i` to install the dependencies.
+
+  Run `npm run dev` to start the development server.
+  
