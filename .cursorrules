@@ -1,0 +1,134 @@
+# Academic Writing IDE - Development Context
+
+## Project Overview
+This is an IDE-like interface (inspired by Cursor/VS Code) designed specifically for academic writing and essay composition instead of coding. The application provides a structured environment for managing academic writing projects with intelligent context-aware assistance.
+
+## Core Architecture: Three-Tier File System
+
+### 1. Rules (Always in Context)
+- **Purpose**: Assignment constraints, prompts, writing style guidelines, and grammar preferences
+- **Function**: Acts as the "system prompt" and style enforcer
+- **Implementation**: Always fed into AI context to maintain consistency with assignment requirements
+- **Location**: `src/guidelines/` directory
+- **Key Files**: `Guidelines.md` and related rule files
+
+### 2. Sources (Research Library)
+- **Purpose**: External references, readings, citations, and research materials
+- **Function**: Acts as the research library for citation and reference management
+- **Implementation**: AI assistant can pull quotes, suggest citations, and help with integration when explicitly added to context
+- **User Interaction**: Highlight text → "add to context" action
+- **Context Management**: Optional inclusion to prevent context overflow
+
+### 3. Documents (Working Materials)
+- **Purpose**: Working materials (outlines, drafts, brainstorm lists, bibliography, notes, etc.)
+- **Function**: Optional context inclusion via highlight → "add to context" action
+- **Implementation**: Allows selective passage inclusion without cluttering AI context
+- **User Interaction**: Manual selection and context addition
+- **Context Management**: Selective inclusion based on user intent
+
+## Interaction Model & Context Management
+
+### Context Rules:
+- **Non-sourcing requests** (style, structure, clarity) → Always include Rules in context
+- **Highlighted Sources/Documents** → Explicitly add to context via user action
+- **Dynamic combination** → Allow fluid movement between brainstorming, outlining, writing, and citing
+- **Context length management** → Prevent overwhelming the AI assistant
+
+### User Workflow:
+1. Rules provide constant guardrails for all interactions
+2. Sources provide research support when needed
+3. Documents provide working material context when selected
+4. AI assistant dynamically combines context based on user intent
+
+## Design Guidelines
+
+### Visual Design:
+- **Color Theme**: Softer, academic tones (avoid traditional dev-dark themes)
+- **Interface**: IDE-inspired layout optimized for writing workflows
+- **Branding**: Academic-focused aesthetic appropriate for scholarly work
+- **Typography**: Readable, academic-friendly fonts
+
+### Technical Stack:
+- **Frontend**: React + TypeScript + Vite
+- **UI Components**: Custom components in `src/components/ui/`
+- **Styling**: CSS with academic-focused theming
+- **State Management**: React state management for context handling
+
+## Development Priorities
+
+### Core Features:
+1. **Context Picker**: Interface for managing Rules, Sources, and Documents
+2. **Chat Interface**: AI assistant integration with dynamic context
+3. **File Management**: Three-tier file system organization
+4. **Highlight Integration**: Text selection and context addition
+5. **Academic Theming**: Soft, scholarly visual design
+
+### Key Components:
+- `ContextPicker.tsx` - Main context management interface
+- `AssistantChat.tsx` - AI chat integration
+- `TabbedWorkspace.tsx` - Multi-panel IDE layout
+- `Explorer.tsx` - File system navigation
+
+## Code Style & Standards
+
+### React/TypeScript:
+- Use functional components with hooks
+- Implement proper TypeScript typing
+- Follow React best practices for state management
+- Use semantic HTML and accessibility features
+
+### File Organization:
+- Keep components modular and reusable
+- Separate UI components from business logic
+- Maintain clear separation between Rules, Sources, and Documents
+- Use consistent naming conventions
+
+### Context Management:
+- Implement efficient context switching
+- Handle context length limitations gracefully
+- Provide clear user feedback for context changes
+- Optimize for academic writing workflows
+
+## Academic Writing Focus
+
+### User Experience:
+- Prioritize clarity and readability
+- Support academic citation workflows
+- Enable seamless research integration
+- Facilitate structured writing processes
+
+### Content Management:
+- Support multiple document types (essays, research papers, etc.)
+- Enable easy citation and reference management
+- Provide style guide enforcement
+- Support collaborative writing features
+
+## Testing & Quality
+
+### Testing Strategy:
+- Test context switching and management
+- Verify academic writing workflows
+- Ensure accessibility compliance
+- Test responsive design for various screen sizes
+
+### Performance:
+- Optimize for large document handling
+- Efficient context loading and switching
+- Smooth UI interactions
+- Fast search and navigation
+
+## Future Considerations
+
+### Potential Enhancements:
+- Real-time collaboration features
+- Advanced citation management
+- Integration with academic databases
+- Export to various academic formats (LaTeX, Word, etc.)
+- Plagiarism detection integration
+- Advanced writing analytics
+
+### Scalability:
+- Support for large research projects
+- Multi-user collaboration
+- Cloud storage integration
+- Version control for academic documents
